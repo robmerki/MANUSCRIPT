@@ -53,7 +53,7 @@ When you change your mind, your agent updates the record silently. If you say th
 + - People sign in with a six-digit code sent to their phone or email. (RM)
 ```
 
-The agent records what you intend, not what you typed. If you suggest Rust to make something fast, it records that the software must be fast. If you only say to use Rust, it records that and does not guess why.
+The agent records what you intend, not what you typed. If you suggest a technology to make something fast, it records that the software must be fast. If you only say which technology to use, it records that and does not guess why.
 
 It interrupts you for one thing only. If a request clearly clashes with an earlier intention, it asks one short question, such as: “You want to change this, but this other feature relies on it. Do you want to change that too?” It writes nothing new into the record until you answer, so the record never contradicts itself.
 
@@ -67,13 +67,13 @@ Version 1.
 
 These are the instructions for setting up and maintaining a manuscript. Every manuscript folder includes a copy of this README, so any manuscript can set up another project.
 
-The rules say what must happen, not how. Use whatever mechanism fits your environment, such as a hook that runs on each user message.
+The rules say what must happen, not how. Use whatever mechanism fits your environment.
 
 ### Setup
 
 1. Set up Manuscript only when the user asks. During setup, leave the project's own README alone.
 2. A manuscript is always a folder named `MANUSCRIPT/` in the project's top folder. If the project has none, create it. Put the project's own attribution key in `MANUSCRIPT/author-key.md` and its intentions in one file beside it. Use the project and its history to establish existing intentions.
-3. Set up a programmatic check that runs every time a user message arrives. Apply the recording rules below in the background, without waiting for a code change or a separate request.
+3. The check on user messages should run on each user message. You are strongly encouraged not to rely on this README alone, and to set up an automation that runs after each user message. Apply the recording rules below in the background, without waiting for a code change or a separate request.
 4. Automate the tag checks below. Test the automation. If any check cannot run automatically, tell the user setup is incomplete and explain why.
 5. When setup is done, copy this whole README, unchanged, into `MANUSCRIPT/README.md`. Never overwrite or edit the project's own README. Do not copy another project's intentions or key.
 
