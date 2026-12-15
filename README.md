@@ -57,6 +57,8 @@ The agent records what you intend, not what you typed. If you suggest Rust to ma
 
 It interrupts you for one thing only. If a request clearly clashes with an earlier intention, it asks one short question, such as: “You want to change this, but this other feature relies on it. Do you want to change that too?” It writes nothing new into the record until you answer, so the record never contradicts itself.
 
+Sometimes a detail your agent decides bends something you said earlier. It tells you when that happens and records its choice under the line it bends.
+
 ---
 
 ## Rules for coding agents
@@ -81,6 +83,7 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 - When the user states the goal behind a proposed solution, record the goal. Include the solution only if the user requires it.
 - Never guess a goal the user did not state. If the user names a solution without a goal, record the solution as stated.
 - When you fill in a gap, record your choice as an intention under your own tag. Indent it under the intention that prompted it. Record every choice you tell the user you made.
+- Your own choice may bend a recorded intention by adding an exception to it. When it does, tell the user plainly in your reply which intention you bent and how. Record the choice under your own tag, indented under the intention it bends. Leave the user's line as it is, and do not ask a question.
 - Write one intention per bullet in plain, human-readable language. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
 - If someone gives a reason, indent a `- why:` bullet beneath the intention and tag it with whoever supplied the reason. Never infer a reason or ask for one.
 - If a new intention plainly replaces an old one, silently edit only the affected words and attribution.

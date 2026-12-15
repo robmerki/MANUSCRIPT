@@ -30,3 +30,4 @@
     - The only change in the diff is one top-level line: the code can be sent to a phone or an email. (RM)
     - The diff shows only the removed line and the added line, with nothing else. (RM)
   - The README tells the user they can safely ignore the folder. (RM)
+- The README tells the user, in one short paragraph, that the agent says so when its choice bends something they said. (F52)
