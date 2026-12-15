@@ -2,13 +2,9 @@
 
 ## What this is
 
-Manuscript is a set of rules for your coding agent. Give your agent this README and, as you work, it maintains a plain English document called `MANUSCRIPT.md` in the background. The document records only:
+This README is the whole of Manuscript. Give it to your coding agent and, as you work, the agent keeps a plain English record called `MANUSCRIPT.md`. It holds what you and your agent intend the software to do, who decided what and any reasons given.
 
-- what you and your agent intend the software to do
-- who decided what
-- any reasons you or your agent give
-
-The agent records the intention behind your messages rather than the messages themselves. For example, if you suggest using Rust to improve performance, the agent records that the software needs to be fast, unless using Rust is itself your intention. If you only say to use Rust, the agent records that choice and does not guess what it is for.
+There is no code here, on purpose. Manuscript is not a skill, a plugin or a script, and it does not prescribe a technology, a programming language or an implementation. The rules below say exactly what must happen, such as checking every message you send. How it happens is up to your agent. It might install a Claude Code hook, a Codex hook or something else that fits where it runs.
 
 ## Why this exists
 
@@ -32,6 +28,8 @@ Continue working with your agent as usual. Reasons are optional. For example, if
 
 The last line is a detail you left open. The agent decided it, so it carries the agent's tag and not yours.
 
+The agent records the intention behind your messages rather than the messages themselves. For example, if you suggest using Rust to improve performance, the agent records that the software needs to be fast, unless using Rust is itself your intention. If you only say to use Rust, the agent records that choice and does not guess what it is for.
+
 The agent never interrupts you to maintain the manuscript. When you replace an intention, it silently updates the record.
 
 The agent also uses the manuscript as a reference while it builds. If you ask for something that clearly contradicts an earlier intention, or changes something another feature relies on, it says so in plain English. For example: “You want to change this, but this other feature relies on it. Do you want to change that too?”
@@ -43,6 +41,8 @@ The agent also uses the manuscript as a reference while it builds. If you ask fo
 Version 1.
 
 These are the instructions for setting up and maintaining a manuscript. Every manuscript includes a copy of these rules so it can be given to another coding agent.
+
+The rules say what must happen, not how. Use whatever mechanism fits your environment, such as a hook that runs on each user message.
 
 ### Setup
 

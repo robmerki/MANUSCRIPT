@@ -78,6 +78,12 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 - In a manuscript, the copy of the rules comes after the decisions. (F52)
 - Setting up Manuscript leaves the project's README alone. (UNKNOWN)
   - This applies during setup only. (F52)
+- Manuscript contains no code: no skill, plugin, script or hook. (RM)
+  - why: We do not know which coding agents will use it. (RM)
+- Manuscript prescribes no technology, programming language or implementation. (RM)
+- The rules state exactly what must happen and leave how to the agent. (RM)
+  - It should work like a hook that runs on each message, such as a Claude Code or Codex hook, but no mechanism is required. (RM)
+- The README's opening is short and says all of this plainly. (RM)
 - The agent chooses how to automate the checks in its own environment. (RM)
   - It tests the checks and reports any gaps. (F52)
 - Sharing a manuscript gives no permission to install or publish anything. (RM)
@@ -89,6 +95,8 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 Version 1.
 
 These are the instructions for setting up and maintaining a manuscript. Every manuscript includes a copy of these rules so it can be given to another coding agent.
+
+The rules say what must happen, not how. Use whatever mechanism fits your environment, such as a hook that runs on each user message.
 
 ### Setup
 
