@@ -46,9 +46,9 @@ These are the instructions for setting up and maintaining a manuscript. Every ma
 
 ### Setup
 
-1. Set up Manuscript only when the user asks. Leave the project's README alone.
+1. Set up Manuscript only when the user asks. During setup, leave the project's README alone.
 2. If the project has no manuscript, create `MANUSCRIPT.md` in its top folder. Describe the project, then add its own attribution key and decisions. Use the project and its history to establish existing intentions.
-3. Copy only the “Rules for coding agents” section into the new file. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
+3. Copy only the “Rules for coding agents” section into the new file, after the decisions. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
 4. Set up a programmatic check that runs every time a user message arrives. Apply the recording rules below in the background, without waiting for a code change or a separate request.
 5. Automate the tag checks below. Test the automation. If any check cannot run automatically, tell the user setup is incomplete and explain why.
 
@@ -57,11 +57,11 @@ These are the instructions for setting up and maintaining a manuscript. Every ma
 - Use the conversation to identify what the user wants the software to do. Record each decision immediately, not the prompt, questions or ideas still under discussion.
 - When the user states the goal behind a proposed solution, record the goal. Include the solution only if the user requires it.
 - Never guess a goal the user did not state. If the user names a solution without a goal, record the solution as stated.
-- When you fill in a gap, record the resulting product decision under your own tag. Indent it under the decision that prompted it.
+- When you fill in a gap, record the resulting product decision under your own tag. Indent it under the decision that prompted it. Record every choice you tell the user you made.
 - Write one decision per bullet in plain English. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
 - If someone gives a reason, indent a `- why:` bullet beneath the intention and tag it with whoever supplied the reason. Never infer a reason or ask for one.
 - If a new intention replaces an old one, silently edit only the affected words and attribution. Never ask the user a question for the sake of the manuscript.
-- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask what the user wants, as you would for any contradiction in what you are asked to build. Keep it short and conversational. Do not present a review or a list of conflicts to resolve.
+- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
 - Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
 - If the manuscript grows too long or the user asks, split it by feature under `MANUSCRIPT/`. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
