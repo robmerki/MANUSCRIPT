@@ -1,27 +1,12 @@
 # Manuscript
 
-Give this file to your coding agent to automatically record your intentions for the software you're building.
-
-As you work, your agent maintains a plain English document called `MANUSCRIPT.md` in the background. It records only what you and your agent intend the software to do, who decided what and any reasons you or your agent give.
-
-The agent records the intention behind your messages rather than the messages themselves. For example, if you suggest using Rust to improve performance, the agent records that the software needs to be fast, unless using Rust is itself your intention.
-
-## How to use it
-
-Give this file to your coding agent and say:
-
-> Set up Manuscript in this project.
-
-Continue working with your agent as usual. Reasons are optional. For example, if you say “Keep invoices for seven years for tax compliance,” the agent records:
-
-- Keep invoices for seven years. (RM)
-  - why: Tax compliance. (RM)
-
-The agent silently updates an intention you clearly replace. It asks one focused question only when two intentions cannot coexist and it is unclear how to resolve them.
+This is the manuscript for Manuscript itself. Manuscript is a set of rules that has a coding agent keep a plain English record of what software is meant to do. The product is [README.md](README.md), which people give to their coding agent.
 
 ---
 
 ## Rules for coding agents
+
+Version 1.
 
 These are the instructions for setting up and maintaining a manuscript. Every manuscript includes a copy of these rules so it can be given to another coding agent.
 
@@ -36,11 +21,14 @@ These are the instructions for setting up and maintaining a manuscript. Every ma
 ### Recording intentions
 
 - Use the conversation to identify what the user wants the software to do. Record each decision immediately, not the prompt, questions or ideas still under discussion.
-- Record the goal behind a proposed solution. Include the solution only if the user requires it.
+- When the user states the goal behind a proposed solution, record the goal. Include the solution only if the user requires it.
+- Never guess a goal the user did not state. If the user names a solution without a goal, record the solution as stated.
 - When you fill in a gap, record the resulting product decision under your own tag. Indent it under the decision that prompted it.
 - Write one decision per bullet in plain English. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
 - If someone gives a reason, indent a `- why:` bullet beneath the intention and tag it with whoever supplied the reason. Never infer a reason or ask for one.
-- If a new intention clearly replaces an old one, silently edit only the affected words and attribution. Ask one focused question only when two intentions cannot coexist and the resolution is unclear. Leave the disputed wording unchanged until the conflict is resolved.
+- If a new intention replaces an old one, silently edit only the affected words and attribution. Never ask the user a question for the sake of the manuscript.
+- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask what the user wants, as you would for any contradiction in what you are asked to build. Keep it short and conversational. Do not present a review or a list of conflicts to resolve.
+- Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
 - If the manuscript grows too long or the user asks, split it by feature under `MANUSCRIPT/`. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
 
@@ -61,7 +49,7 @@ These are the instructions for setting up and maintaining a manuscript. Every ma
 
 ---
 
-## Source manuscript for Manuscript
+## Intentions behind Manuscript
 
 These are the intentions behind Manuscript itself, who decided what and any reasons given.
 
@@ -80,17 +68,27 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 - It includes a technical choice only when the choice itself matters to the user. (RM)
   - If the user suggests Rust for speed, the goal is speed. (RM)
   - If the user requires Rust regardless of speed, the choice of Rust also belongs in the manuscript. (RM)
+- The agent never assumes a goal the user did not state. (RM)
+  - If the user says only to use Rust, the agent does not assume the goal is speed. (RM)
+  - It records the choice as stated. (F52)
 - The agent records the product decisions it makes when the user leaves details open. (RM)
 - Each line describes one decision with the same precision the person used. (RM)
 - Reasons are optional and appear as indented `- why:` bullets below the intentions they explain. (RM)
 - The agent never infers a reason or asks for one. (RM)
-- When a new intention clearly replaces an old one, the agent silently updates the original line in place. (RM)
-- The agent asks one focused question only when two intentions cannot coexist and the resolution is unclear. (RM)
-- It leaves the disputed wording unchanged until the conflict is resolved. (RM)
+- When a new intention replaces an old one, the agent silently updates the original line in place where possible. (RM)
+- The agent never asks the user a question for the sake of the manuscript. (RM)
+- Maintaining the manuscript never creates work for the user. (RM)
+- The coding agent uses the manuscript as a reference while it works. (RM)
+  - When a request clearly contradicts a recorded intention, it says so in plain English and asks what the user wants. (RM)
+    - why: The software cannot work with contradictions. (RM)
+  - It does the same when a request changes something another intention relies on. (RM)
+  - It raises this in conversation, not as a review or a list of conflicts to resolve. (RM)
+  - It records the new request and does not change the other intention until the user answers. (RM)
 
 ### Attribution
 
 - Each decision ends with a tag identifying who made it. (RM)
+  - Unchanged decisions keep their original tags. (G63)
 - Each reason ends with a tag identifying who supplied it. (RM)
 - An agent's choice goes under the decision that made it necessary. (RM)
 - Approving a plan does not transfer the agent's choices to the user. (RM)
@@ -101,12 +99,27 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 
 ### Setup and use
 
-- This project consists of one file, `MANUSCRIPT.md`. (RM)
-- The opening explains what to give the agent and what happens next. (RM)
+- This project consists of two files, `README.md` and `MANUSCRIPT.md`. (RM)
+  - why: An agent setting up a new project leaves everything but the rules behind anyway. (RM)
+  - why: `MANUSCRIPT.md` then always means a project's own manuscript, so the file people hand out cannot be mistaken for one. (F52)
+  - `README.md` is what people give to their coding agent. (RM)
+  - `MANUSCRIPT.md` is this project's own manuscript, the record the README is built from. (RM)
+- People can give their agent a link to the README instead of the file. (RM)
+- The README explains what Manuscript is, why it exists and how to use it, in that order. (RM)
+- A manuscript is a seed for the software, kept separate from the code. (RM)
+- Manuscript is a scribe that only records. (RM)
+  - It has no opinion on how the software is built, verified, tested or rebuilt. (RM)
+- A manuscript is reference material for anyone who wants to verify, test or rebuild the software. (RM)
+  - The README suggests pointing an agent at it for those jobs. (RM)
+  - The rules give no instructions for those jobs. (RM)
+- The usage example shows a decision made by the agent. (RM)
+- The rules are version 1. (RM)
+  - Versions are whole numbers, with no semantic versioning. (RM)
+  - The next version after this one is published is version 2. (RM)
 - The project's decisions and the reusable rules for agents appear in separate sections. (RM)
 - Every manuscript includes the rules for coding agents. (RM)
-- In this file, the rules come after the usage instructions and the source manuscript comes last. (RM)
+- In the README, the rules come after the usage instructions. (RM)
+- In `MANUSCRIPT.md`, the rules come before the project's intentions. (RM)
 - The agent chooses how to automate the checks in its own environment. (RM)
   - It tests the checks and reports any gaps. (F52)
-- Unchanged decisions keep their original tags. (G63)
 - Sharing a manuscript gives no permission to install or publish anything. (RM)
