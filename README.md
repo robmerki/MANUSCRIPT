@@ -2,9 +2,11 @@
 
 ## What this is
 
-This README is the whole of Manuscript. Give it to your coding agent and, as you work, the agent keeps a plain English record called `MANUSCRIPT.md`. It holds what you and your agent intend the software to do, who decided what and any reasons given.
+Manuscript is a plain English record of what your software should do and who decided it. Your agent keeps it quietly as you work, so you can check, test or rebuild against your intentions instead of working backwards from the code.
 
-There is no code here, on purpose. Manuscript is not a skill, a plugin or a script, and it does not prescribe a technology, a programming language or an implementation. The rules below say exactly what must happen, such as checking every message you send. How it happens is up to your agent. It might install a Claude Code hook, a Codex hook or something else that fits where it runs.
+## How it works
+
+This README is a guideline for your coding agent. It prescribes no technology or code on purpose. Your agent reads the rules below and implements them in its own way.
 
 ## Why this exists
 
