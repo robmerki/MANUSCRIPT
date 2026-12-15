@@ -2,19 +2,13 @@
 
 ## What this is
 
-Manuscript is a plain English record of what your software should do and who decided it. Your agent maintains it quietly in the background as you work, recording what you intend your software to do. Later, you can test and verify the software against those intentions.
-
-## How it works
-
-Give your coding agent this README. It reads the rules below and sets itself up to follow them, using a hook, a skill or whatever it judges best for the way it works. This README does not prescribe a technology and is not a plugin to install. It is only a set of instructions.
+Manuscript is a plain English record of what your software should do and who decided it. Your agent maintains it quietly in the background as you work. Later, you can test and verify the software against it.
 
 ## Why this exists
 
-Code shows what your software does, not what you wanted it to do. As you build, your intentions end up scattered across conversations and buried in a codebase that only gets more tangled.
+Code shows what your software does, not what you wanted it to do. Your intentions end up scattered across conversations and buried in the code.
 
-Manuscript keeps those intentions in one place, correctly attributed and separate from the code. The result is a seed for your software: a record of what it is meant to do that outlives any one codebase.
-
-Manuscript is a scribe. It only writes things down. It does not verify, test or rebuild anything, and it has no opinion on how you do those things. If you want to verify, test or rebuild your software, with any technology or any coding agent, point your agent at the manuscript as the reference for what the software is meant to do.
+Manuscript keeps them in one place, separate from the code. The result is a seed for your software that outlives any one codebase. Manuscript only writes things down. To test, verify or rebuild your software, point any coding agent at the record. How that is done is up to you.
 
 ## How to use it
 
@@ -22,7 +16,9 @@ Give your coding agent this README, or a link to it, and say:
 
 > Set up Manuscript in this project.
 
-Then keep working as usual. Your agent creates a `MANUSCRIPT/` folder in your project and keeps it up to date. You can safely ignore it. It starts as one file, and your agent splits it into more as it grows, organized however it judges best. For an app where people sign in with a code sent to their phone, the folder might look like this:
+Your agent reads the rules below and sets itself up to follow them, using a hook, a skill or whatever it judges best for the way it works. This README does not prescribe a technology and is not a plugin to install. It is only a set of instructions.
+
+Then keep working as usual. Your agent creates a `MANUSCRIPT/` folder in your project and keeps it up to date. You can safely ignore it. It starts as one file, and your agent splits it into more as it grows. For an app where people sign in with a code sent to their phone, the folder might look like this:
 
 ```
 MANUSCRIPT/
@@ -43,13 +39,13 @@ MANUSCRIPT/
   - If the code is wrong, the slots clear and an error appears. (F52)
 ```
 
-Each line ends with who decided it. Here RM is you and F52 is your agent. The lines tagged F52 are details you left open, so the agent decided them. A `why:` line appears only when someone gives a reason.
+Each line ends with who decided it. Here RM is you and F52 is your agent, which decided the details you left open. A `why:` line appears only when someone gives a reason.
 
-The agent records the intention behind your messages rather than the messages themselves. For example, if you suggest using Rust to improve performance, the agent records that the software needs to be fast, unless using Rust is itself your intention. If you only say to use Rust, the agent records that choice and does not guess what it is for.
+The agent records what you intend, not what you typed. If you suggest Rust to make something fast, it records that the software must be fast. If you only say to use Rust, it records that and does not guess why.
 
-The agent never interrupts you to maintain the manuscript. When you replace an intention, it silently updates the record.
+It never interrupts you to maintain the record. When you change your mind, it updates the line silently.
 
-The agent also uses the manuscript as a reference while it builds. If you ask for something that clearly contradicts an earlier intention, or changes something another feature relies on, it says so in plain English. For example: “You want to change this, but this other feature relies on it. Do you want to change that too?”
+It also uses the record while it builds. If a request clearly contradicts an earlier intention, it says so: “You want to change this, but this other feature relies on it. Do you want to change that too?”
 
 ---
 
