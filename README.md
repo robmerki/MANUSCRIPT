@@ -2,13 +2,13 @@
 
 ## What this is
 
-Manuscript is a plain English record of what your software should do and who decided it. Your agent maintains it quietly in the background as you work. Later, you can test and verify the software against it.
+Manuscript is a human-readable record of what your software should do and who decided it. As you work, your agent quietly picks out the intentions behind what you ask for and writes them down.
 
 ## Why this exists
 
-Code shows what your software does, not what you wanted it to do. Your intentions end up scattered across conversations and buried in the code.
+Code shows what your software does, not what you wanted it to do. Your intentions get lost in old conversations, and the code is only your coding agent's translation of them.
 
-Manuscript keeps them in one place, separate from the code. The result is a seed for your software that outlives any one codebase. Manuscript only writes things down. To test, verify or rebuild your software, point any coding agent at the record. How that is done is up to you.
+Manuscript records your intentions as a simple list. It is the original, as close as possible to what you meant. Manuscript only writes things down. To test, verify or rebuild your software, point any coding agent at the record. How that is done is up to you.
 
 ## How to use it
 
@@ -18,7 +18,11 @@ Give your coding agent this README, or a link to it, and say:
 
 Your agent reads the rules below and sets itself up to follow them, using a hook, a skill or whatever it judges best for the way it works. This README does not prescribe a technology and is not a plugin to install. It is only a set of instructions.
 
-Then keep working as usual. Your agent creates a `MANUSCRIPT/` folder in your project and keeps it up to date. You can safely ignore it. It starts as one file, and your agent splits it into more as it grows. For an app where people sign in with a code sent to their phone, the folder might look like this:
+Then keep working as usual.
+
+## What you get
+
+Your agent creates a `MANUSCRIPT/` folder in your project and keeps it up to date. You can safely ignore it. It starts as one file, and your agent splits it into more as it grows. For an app where people sign in with a code sent to their phone, the folder might look like this:
 
 ```
 MANUSCRIPT/
@@ -41,9 +45,16 @@ MANUSCRIPT/
 
 Each line ends with who decided it. Here RM is you and F52 is your agent, which decided the details you left open. A `why:` line appears only when someone gives a reason.
 
+When you change your mind, your agent updates the record silently. If you say the code can also be sent by email, this is the whole change:
+
+```diff
+- - People sign in with a six-digit code sent to their phone. (RM)
++ - People sign in with a six-digit code sent to their phone or email. (RM)
+```
+
 The agent records what you intend, not what you typed. If you suggest Rust to make something fast, it records that the software must be fast. If you only say to use Rust, it records that and does not guess why.
 
-It never interrupts you to maintain the record. When you change your mind, it updates the line silently.
+It never interrupts you to maintain the record.
 
 It also uses the record while it builds. If a request clearly contradicts an earlier intention, it says so: “You want to change this, but this other feature relies on it. Do you want to change that too?”
 
@@ -71,10 +82,10 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 - When the user states the goal behind a proposed solution, record the goal. Include the solution only if the user requires it.
 - Never guess a goal the user did not state. If the user names a solution without a goal, record the solution as stated.
 - When you fill in a gap, record the resulting product decision under your own tag. Indent it under the decision that prompted it. Record every choice you tell the user you made.
-- Write one decision per bullet in plain English. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
+- Write one decision per bullet in plain, human-readable language. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
 - If someone gives a reason, indent a `- why:` bullet beneath the intention and tag it with whoever supplied the reason. Never infer a reason or ask for one.
 - If a new intention replaces an old one, silently edit only the affected words and attribution. Never ask the user a question for the sake of the manuscript.
-- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
+- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain language in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
 - Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
 - A folder with one file is fine. As the manuscript grows, or when the user asks, split the decisions into more files in `MANUSCRIPT/`, organized however you judge best. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.

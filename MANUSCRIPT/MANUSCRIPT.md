@@ -1,6 +1,6 @@
 # Manuscript
 
-This is the manuscript for Manuscript itself. Manuscript is a set of rules that has a coding agent keep a plain English record of what software is meant to do. The product is [README.md](../README.md), which people give to their coding agent.
+This is the manuscript for Manuscript itself. Manuscript is a set of rules that has a coding agent keep a human-readable record of what software is meant to do. The product is [README.md](../README.md), which people give to their coding agent.
 
 ## Intentions behind Manuscript
 
@@ -18,7 +18,7 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 
 - The agent checks every incoming user message for decisions about the software. (RM)
 - It records each decision immediately in the background, even if no code changes. (RM)
-- It records the intended outcome in plain English, not a transcript of the conversation. (RM)
+- It records the intended outcome in plain, human-readable language, not a transcript of the conversation. (RM)
 - It includes a technical choice only when the choice itself matters to the user. (RM)
   - If the user suggests Rust for speed, the goal is speed. (RM)
   - If the user requires Rust regardless of speed, the choice of Rust also belongs in the manuscript. (RM)
@@ -34,7 +34,7 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 - The agent never asks the user a question for the sake of the manuscript. (RM)
 - Maintaining the manuscript never creates work for the user. (RM)
 - The coding agent uses the manuscript as a reference while it works. (RM)
-  - When a request clearly contradicts a recorded intention, it says so in plain English and asks what the user wants. (RM)
+  - When a request clearly contradicts a recorded intention, it says so in plain language and asks what the user wants. (RM)
     - why: The software cannot work with contradictions. (RM)
   - It does the same when a request changes something another intention relies on. (RM)
   - It raises this in conversation, not as a review or a list of conflicts to resolve. (RM)
@@ -65,11 +65,15 @@ These are the intentions behind Manuscript itself, who decided what and any reas
   - As it grows, the agent splits it into more files, organized however it judges best. (RM)
   - The first file is `MANUSCRIPT/MANUSCRIPT.md`, which keeps the description, key and rules. (F52)
 - People can give their agent a link to the README instead of the file. (RM)
-- The README explains what Manuscript is, why it exists and how to use it, in that order. (RM)
+- The README explains what Manuscript is, why it exists, how to use it and what the output looks like, in that order. (RM)
+  - “How to use it” is very quick. (RM)
+  - The example of the output has its own section. (RM)
+    - The section is titled “What you get”. (F52)
   - “What this is” is very short and to the point. (RM)
   - “How to use it” says the agent reads the README and sets itself up in whatever way it judges best, such as a hook or a skill. (RM)
   - It says the README is only a set of instructions, not a plugin to install. (RM)
-- A manuscript is a seed for the software, kept separate from the code. (RM)
+- A manuscript is the original record of the user's intentions, as close as possible to what they meant. (RM)
+  - The code is the coding agent's translation of those intentions. (RM)
 - Manuscript is a scribe that only records. (RM)
   - It has no opinion on how the software is built, verified, tested or rebuilt. (RM)
 - A manuscript is reference material for anyone who wants to verify, test or rebuild the software. (RM)
@@ -83,8 +87,11 @@ These are the intentions behind Manuscript itself, who decided what and any reas
     - Filling all six slots signs in automatically. (RM)
     - The example file is named `sign-in.md`. (F52)
     - The example folder holds two files. (F52)
+  - The output section also shows a git diff of the example file. (RM)
+    - The only change in the diff is one top-level line: the code can be sent to a phone or an email. (RM)
   - The README tells the user they can safely ignore the file. (RM)
 - The rules are version 1. (RM)
+  - The version appears only in the rules, so every copy of the rules carries it. (RM)
   - Versions are whole numbers, with no semantic versioning. (RM)
   - The next version after this one is published is version 2. (RM)
 - The project's decisions and the reusable rules for agents appear in separate sections. (RM)
@@ -128,10 +135,10 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 - When the user states the goal behind a proposed solution, record the goal. Include the solution only if the user requires it.
 - Never guess a goal the user did not state. If the user names a solution without a goal, record the solution as stated.
 - When you fill in a gap, record the resulting product decision under your own tag. Indent it under the decision that prompted it. Record every choice you tell the user you made.
-- Write one decision per bullet in plain English. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
+- Write one decision per bullet in plain, human-readable language. Preserve the user's precision: “about 5 seconds” stays “about 5 seconds.” If a line has two readings, add a tagged example beneath it.
 - If someone gives a reason, indent a `- why:` bullet beneath the intention and tag it with whoever supplied the reason. Never infer a reason or ask for one.
 - If a new intention replaces an old one, silently edit only the affected words and attribution. Never ask the user a question for the sake of the manuscript.
-- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
+- Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain language in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
 - Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
 - A folder with one file is fine. As the manuscript grows, or when the user asks, split the decisions into more files in `MANUSCRIPT/`, organized however you judge best. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
