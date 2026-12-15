@@ -1,6 +1,6 @@
 # Manuscript
 
-This is the manuscript for Manuscript itself. Manuscript is a set of rules that has a coding agent keep a plain English record of what software is meant to do. The product is [README.md](README.md), which people give to their coding agent.
+This is the manuscript for Manuscript itself. Manuscript is a set of rules that has a coding agent keep a plain English record of what software is meant to do. The product is [README.md](../README.md), which people give to their coding agent.
 
 ## Intentions behind Manuscript
 
@@ -55,15 +55,20 @@ These are the intentions behind Manuscript itself, who decided what and any reas
 
 ### Setup and use
 
-- This project consists of two files, `README.md` and `MANUSCRIPT.md`. (RM)
+- This project consists of `README.md` and the `MANUSCRIPT/` folder. (RM)
   - why: An agent setting up a new project leaves everything but the rules behind anyway. (RM)
-  - why: `MANUSCRIPT.md` then always means a project's own manuscript, so the file people hand out cannot be mistaken for one. (F52)
+  - why: `MANUSCRIPT/` then always means a project's own manuscript, so the file people hand out cannot be mistaken for one. (F52)
   - `README.md` is what people give to their coding agent. (RM)
-  - `MANUSCRIPT.md` is this project's own manuscript, the record the README is built from. (RM)
+  - The `MANUSCRIPT/` folder is this project's own manuscript, the record the README is built from. (RM)
+- A manuscript is always a folder named `MANUSCRIPT/`. (RM)
+  - A folder with only one file is fine. (RM)
+  - As it grows, the agent splits it into more files, organized however it judges best. (RM)
+  - The first file is `MANUSCRIPT/MANUSCRIPT.md`, which keeps the description, key and rules. (F52)
 - People can give their agent a link to the README instead of the file. (RM)
 - The README explains what Manuscript is, how it works, why it exists and how to use it, in that order. (RM)
   - “What this is” is very short and to the point. (RM)
-  - “How it works” says the README is a guideline that the agent implements in its own way. (RM)
+  - “How it works” says the agent reads the README and sets itself up in whatever way it judges best, such as a hook or a skill. (RM)
+  - It says the README is only a set of instructions, not a plugin to install. (RM)
 - A manuscript is a seed for the software, kept separate from the code. (RM)
 - Manuscript is a scribe that only records. (RM)
   - It has no opinion on how the software is built, verified, tested or rebuilt. (RM)
@@ -71,6 +76,14 @@ These are the intentions behind Manuscript itself, who decided what and any reas
   - The README suggests pointing an agent at it for those jobs. (RM)
   - The rules give no instructions for those jobs. (RM)
 - The usage example shows a decision made by the agent. (RM)
+- The usage example is a Markdown code block that shows the output the user will get. (RM)
+  - It shows a `MANUSCRIPT/` folder and one of its files. (RM)
+  - The example is signing in with a six-digit code sent to a phone. (RM)
+    - Pasting the code fills all six slots. (RM)
+    - Filling all six slots signs in automatically. (RM)
+    - The example file is named `sign-in.md`. (F52)
+    - The example folder holds two files. (F52)
+  - The README tells the user they can safely ignore the file. (RM)
 - The rules are version 1. (RM)
   - Versions are whole numbers, with no semantic versioning. (RM)
   - The next version after this one is published is version 2. (RM)
@@ -103,8 +116,8 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 ### Setup
 
 1. Set up Manuscript only when the user asks. During setup, leave the project's README alone.
-2. If the project has no manuscript, create `MANUSCRIPT.md` in its top folder. Describe the project, then add its own attribution key and decisions. Use the project and its history to establish existing intentions.
-3. Copy only the “Rules for coding agents” section into the new file, after the decisions. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
+2. A manuscript is always a folder named `MANUSCRIPT/` in the project's top folder. If the project has none, create it with one file, `MANUSCRIPT/MANUSCRIPT.md`. In that file, describe the project, then add its own attribution key and decisions. Use the project and its history to establish existing intentions.
+3. Copy only the “Rules for coding agents” section into `MANUSCRIPT/MANUSCRIPT.md`, after the decisions. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
 4. Set up a programmatic check that runs every time a user message arrives. Apply the recording rules below in the background, without waiting for a code change or a separate request.
 5. Automate the tag checks below. Test the automation. If any check cannot run automatically, tell the user setup is incomplete and explain why.
 
@@ -120,7 +133,7 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 - Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
 - Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
-- If the manuscript grows too long or the user asks, split it by feature under `MANUSCRIPT/`. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
+- A folder with one file is fine. As the manuscript grows, or when the user asks, split the decisions into more files in `MANUSCRIPT/`, organized however you judge best. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
 
 ### Attribution
 

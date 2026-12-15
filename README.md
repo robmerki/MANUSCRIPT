@@ -2,11 +2,11 @@
 
 ## What this is
 
-Manuscript is a plain English record of what your software should do and who decided it. Your agent keeps it quietly as you work, so you can check, test or rebuild against your intentions instead of working backwards from the code.
+Manuscript is a plain English record of what your software should do and who decided it. Your agent maintains it quietly in the background as you work, recording what you intend your software to do. Later, you can test and verify the software against those intentions.
 
 ## How it works
 
-This README is a guideline for your coding agent. It prescribes no technology or code on purpose. Your agent reads the rules below and implements them in its own way.
+Give your coding agent this README. It reads the rules below and sets itself up to follow them, using a hook, a skill or whatever it judges best for the way it works. This README does not prescribe a technology and is not a plugin to install. It is only a set of instructions.
 
 ## Why this exists
 
@@ -22,13 +22,28 @@ Give your coding agent this README, or a link to it, and say:
 
 > Set up Manuscript in this project.
 
-Continue working with your agent as usual. Reasons are optional. For example, if you say “Keep invoices for seven years for tax compliance,” the agent records:
+Then keep working as usual. Your agent creates a `MANUSCRIPT/` folder in your project and keeps it up to date. You can safely ignore it. It starts as one file, and your agent splits it into more as it grows, organized however it judges best. For an app where people sign in with a code sent to their phone, the folder might look like this:
 
-- Keep invoices for seven years. (RM)
-  - why: Tax compliance. (RM)
-  - Count the seven years from the invoice date. (F52)
+```
+MANUSCRIPT/
+├── MANUSCRIPT.md
+└── sign-in.md
+```
 
-The last line is a detail you left open. The agent decided it, so it carries the agent's tag and not yours.
+`MANUSCRIPT.md` holds a description of the project, the key that says who each tag is, and the rules. `sign-in.md` might look like this:
+
+```markdown
+# Sign-in
+
+- People sign in with a six-digit code sent to their phone. (RM)
+  - The code expires after 10 minutes. (F52)
+- Pasting the code fills all six slots at once. (RM)
+- When all six slots are filled, the app signs in automatically. (RM)
+  - why: Nobody should have to press another button. (RM)
+  - If the code is wrong, the slots clear and an error appears. (F52)
+```
+
+Each line ends with who decided it. Here RM is you and F52 is your agent. The lines tagged F52 are details you left open, so the agent decided them. A `why:` line appears only when someone gives a reason.
 
 The agent records the intention behind your messages rather than the messages themselves. For example, if you suggest using Rust to improve performance, the agent records that the software needs to be fast, unless using Rust is itself your intention. If you only say to use Rust, the agent records that choice and does not guess what it is for.
 
@@ -49,8 +64,8 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 ### Setup
 
 1. Set up Manuscript only when the user asks. During setup, leave the project's README alone.
-2. If the project has no manuscript, create `MANUSCRIPT.md` in its top folder. Describe the project, then add its own attribution key and decisions. Use the project and its history to establish existing intentions.
-3. Copy only the “Rules for coding agents” section into the new file, after the decisions. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
+2. A manuscript is always a folder named `MANUSCRIPT/` in the project's top folder. If the project has none, create it with one file, `MANUSCRIPT/MANUSCRIPT.md`. In that file, describe the project, then add its own attribution key and decisions. Use the project and its history to establish existing intentions.
+3. Copy only the “Rules for coding agents” section into `MANUSCRIPT/MANUSCRIPT.md`, after the decisions. Include its subsections. Stop at the next heading of the same level or the end of the file. Do not copy another project's decisions or key.
 4. Set up a programmatic check that runs every time a user message arrives. Apply the recording rules below in the background, without waiting for a code change or a separate request.
 5. Automate the tag checks below. Test the automation. If any check cannot run automatically, tell the user setup is incomplete and explain why.
 
@@ -66,7 +81,7 @@ The rules say what must happen, not how. Use whatever mechanism fits your enviro
 - Use the manuscript as a reference when you work on the software. When a request clearly contradicts a recorded intention, or changes something another recorded intention relies on, say so in plain English in your normal reply and ask one short question about what the user wants, as you would for any contradiction in what you are asked to build. Keep it conversational. Do not present a review, a list of conflicts or a menu of options.
 - Record the new request. Do not change the other intention until the user answers.
 - When you commit code, include any corresponding manuscript edits. Implementing a decision already on record needs no new entry.
-- If the manuscript grows too long or the user asks, split it by feature under `MANUSCRIPT/`. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
+- A folder with one file is fine. As the manuscript grows, or when the user asks, split the decisions into more files in `MANUSCRIPT/`, organized however you judge best. Keep the description, key and rules in `MANUSCRIPT/MANUSCRIPT.md`. Use descriptive file names without a table of contents.
 
 ### Attribution
 
