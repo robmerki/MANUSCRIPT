@@ -1,7 +1,7 @@
 # README layout and example
 
 - This project consists of `README.md` and the `MANUSCRIPT/` folder. (RM)
-  - why: An agent setting up a new project leaves everything but the rules behind anyway. (RM)
+  - why: An agent setting up a new project takes only the README and leaves this project's intentions behind. (RM)
   - why: `MANUSCRIPT/` then always means a project's own manuscript, so the file people hand out cannot be mistaken for one. (F52)
   - `README.md` is what people give to their coding agent. (RM)
   - The `MANUSCRIPT/` folder is this project's own manuscript, the record the README is built from. (RM)
@@ -25,8 +25,8 @@
     - Pasting the code fills all six slots. (RM)
     - Filling all six slots signs in automatically. (RM)
     - The example file is named `sign-in.md`. (F52)
-    - The example folder holds two files. (F52)
+    - The example folder holds three files: the README copy, the author key and `sign-in.md`. (F52)
   - The output section also shows a git diff of the example file. (RM)
     - The only change in the diff is one top-level line: the code can be sent to a phone or an email. (RM)
     - The diff shows only the removed line and the added line, with nothing else. (RM)
-  - The README tells the user they can safely ignore the file. (RM)
+  - The README tells the user they can safely ignore the folder. (RM)

@@ -13,7 +13,7 @@
 - When a tag is missing or invalid, the agent fixes it itself. (RM)
   - It never blocks a commit or any other work of the user over a tag. (RM)
     - why: A blocked commit is work for the user and assumes git. (F52)
-- Names are written once, in a key above the intentions, and each line carries a short tag. (RM)
+- Names are written once, in a key in `author-key.md`, and each line carries a short tag. (RM)
   - The key's heading is “Who decided what”. (F52)
   - A person is identified by their Git email, or by their name. (RM)
     - A person's tag is their initials. (F52)
