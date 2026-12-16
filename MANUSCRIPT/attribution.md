@@ -1,10 +1,5 @@
 # Attribution
 
-- Each intention ends with a tag identifying who decided it. (RM)
-  - Unchanged intentions keep their original tags. (G63)
-  - Rewording an intention does not change who decided it. (RM)
-- Each reason ends with a tag identifying who supplied it. (RM)
-- An agent's choice goes under the intention that made it necessary. (RM)
 - Approving a plan does not transfer the agent's choices to the user. (RM)
 - Confirming a specific choice transfers that choice to the user. (RM)
 - For existing behavior, the agent looks for the original intention in the project history. (RM)
@@ -14,11 +9,7 @@
   - The agent adds `UNKNOWN` to the key, and corrects the tag when it finds evidence. (RM)
 - The agent checks every intention, example and reason against the key, across all the manuscript's files. (F52)
   - The key and the README copy are left out of the check. (F52)
+  - Files in the shared folder are part of the check. (F52)
 - When a tag is missing or invalid, the agent fixes it itself. (RM)
   - It never blocks a commit or any other work of the user over a tag. (RM)
     - why: A blocked commit is work for the user and assumes git. (F52)
-- Names are written once, in a key in `author-key.md`, and each line carries a short tag. (RM)
-  - The key's heading is “Who decided what”. (F52)
-  - A person is identified by their Git email, or by their name. (RM)
-    - A person's tag is their initials. (F52)
-  - An agent is identified by the model it is. (RM)

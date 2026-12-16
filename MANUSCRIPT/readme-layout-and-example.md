@@ -17,7 +17,7 @@
   - “How to use it” says the agent reads the README and sets itself up in whatever way it judges best, such as a hook or a skill. (RM)
   - It says the README is only a set of instructions, not a plugin to install. (RM)
   - “What you get” says the agent records what the user intends, not what they typed. (F52)
-  - “What you get” says the agent interrupts the user for one thing only, a clash, and gives an example of the short question it asks. (F52)
+  - “What you get” says the agent interrupts the user for a clash, gives an example of the short question it asks, and names the one other case, a gap that could cause harm. (F52)
 - The part of the README written for people is short and does not repeat itself. (RM)
 - In the README, the rules come after the usage instructions. (RM)
   - They are the last section, after “What you get”. (F52)
